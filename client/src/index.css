@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colors */
+  --color-brand-blue: #0095f6;
+  --color-brand-blue-hover: #1877f2;
+  --color-brand-red: #ed4956;
+
+  /* Story gradient stops */
+  --color-story-orange: #f09433;
+  --color-story-red: #dc2743;
+  --color-story-pink: #cc2366;
+  --color-story-purple: #bc1888;
+
+  /* Neutrals */
+  --color-ink: #262626;
+  --color-ink-soft: #737373;
+  --color-ink-faint: #8e8e8e;
+  --color-hairline: #dbdbdb;
+  --color-hairline-soft: #efefef;
+  --color-surface: #ffffff;
+  --color-canvas: #fafafa;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Layout */
+  --width-feed: 470px;
+  --width-app: 975px;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .story-ring {
+    background: linear-gradient(
+      45deg,
+      var(--color-story-orange),
+      var(--color-story-red),
+      var(--color-story-pink),
+      var(--color-story-purple)
+    );
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
